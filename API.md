@@ -2,7 +2,7 @@
 // TODO:
 - post public or private ?
 - comment approved or approved pending
-- response data
+- response and request data structures
 
 # Overview
 ## Root Endpoint
@@ -301,13 +301,13 @@ Status Code: 200
 }
 ```
 
-### Store a newly poszt
+### Store a newly post
 #### Endpoint
 `POST /posts`
 
 #### Example Request
 ```json
-Request URL: https://example.com/authenticate
+Request URL: https://example.com/posts
 Request Method: POST
 Status Code: 200
 Authorization: Bearer tokenfoobar123
@@ -319,7 +319,7 @@ Authorization: Bearer tokenfoobar123
 
 #### Example Response
 ```json
-Request URL: https://example.com/authenticate
+Request URL: https://example.com/posts
 Request Method: POST
 Status Code: 200
 // TODO: editing
@@ -330,11 +330,11 @@ Status Code: 200
 
 ### Update the specified post
 #### Endpoint
-`POST /posts`
+`POST /posts/:title`
 
 #### Example Request
 ```json
-Request URL: https://example.com/authenticate
+Request URL: https://example.com/posts/foo
 Request Method: POST
 Status Code: 200
 Authorization: Bearer tokenfoobar123
@@ -346,7 +346,7 @@ Authorization: Bearer tokenfoobar123
 
 #### Example Response
 ```json
-Request URL: https://example.com/authenticate
+Request URL: https://example.com/posts/foo
 Request Method: POST
 Status Code: 200
 // TODO: editing
@@ -357,11 +357,11 @@ Status Code: 200
 
 ### Remove the specified post
 #### Endpoint
-`POST /posts`
+`POST /posts/foo`
 
 #### Example Request
 ```json
-Request URL: https://example.com/authenticate
+Request URL: https://example.com/posts/foo
 Request Method: POST
 Status Code: 200
 Authorization: Bearer tokenfoobar123
@@ -373,7 +373,7 @@ Authorization: Bearer tokenfoobar123
 
 #### Example Response
 ```json
-Request URL: https://example.com/authenticate
+Request URL: https://example.com/posts/foo
 Request Method: POST
 Status Code: 200
 // TODO: editing
@@ -384,11 +384,11 @@ Status Code: 200
 
 ## Update the specified comment
 #### Endpoint
-`POST /posts`
+`POST /posts/foo`
 
 #### Example Request
 ```json
-Request URL: https://example.com/authenticate
+Request URL: https://example.com/posts/foo
 Request Method: POST
 Status Code: 200
 Authorization: Bearer tokenfoobar123
@@ -400,7 +400,7 @@ Authorization: Bearer tokenfoobar123
 
 #### Example Response
 ```json
-Request URL: https://example.com/authenticate
+Request URL: https://example.com/posts/foo
 Request Method: POST
 Status Code: 200
 // TODO: editing
@@ -411,11 +411,11 @@ Status Code: 200
 
 ### Remove the specified comment
 #### Endpoint
-`POST /posts`
+`POST /posts/foo`
 
 #### Example Request
 ```json
-Request URL: https://example.com/authenticate
+Request URL: https://example.com/posts/foo
 Request Method: POST
 Status Code: 200
 Authorization: Bearer tokenfoobar123
@@ -427,7 +427,7 @@ Authorization: Bearer tokenfoobar123
 
 #### Example Response
 ```json
-Request URL: https://example.com/authenticate
+Request URL: https://example.com/posts/foo
 Request Method: POST
 Status Code: 200
 // TODO: editing
@@ -438,11 +438,11 @@ Status Code: 200
 
 ### Store a newly category
 #### Endpoint
-`POST /posts`
+`POST /categories`
 
 #### Example Request
 ```json
-Request URL: https://example.com/authenticate
+Request URL: https://example.com/categories
 Request Method: POST
 Status Code: 200
 Authorization: Bearer tokenfoobar123
@@ -454,7 +454,7 @@ Authorization: Bearer tokenfoobar123
 
 #### Example Response
 ```json
-Request URL: https://example.com/authenticate
+Request URL: https://example.com/categories
 Request Method: POST
 Status Code: 200
 // TODO: editing
@@ -465,11 +465,11 @@ Status Code: 200
 
 ### Update the specified category
 #### Endpoint
-`POST /posts`
+`POST /categories/foo`
 
 #### Example Request
 ```json
-Request URL: https://example.com/authenticate
+Request URL: https://example.com/categories/foo
 Request Method: POST
 Status Code: 200
 Authorization: Bearer tokenfoobar123
@@ -481,7 +481,7 @@ Authorization: Bearer tokenfoobar123
 
 #### Example Response
 ```json
-Request URL: https://example.com/authenticate
+Request URL: https://example.com/categories/foo
 Request Method: POST
 Status Code: 200
 // TODO: editing
@@ -492,11 +492,11 @@ Status Code: 200
 
 ### Remove the specified category
 #### Endpoint
-`POST /posts`
+`POST /categories/foo`
 
 #### Example Request
 ```json
-Request URL: https://example.com/authenticate
+Request URL: https://example.com/categories/foo
 Request Method: POST
 Status Code: 200
 Authorization: Bearer tokenfoobar123
@@ -508,7 +508,7 @@ Authorization: Bearer tokenfoobar123
 
 #### Example Response
 ```json
-Request URL: https://example.com/authenticate
+Request URL: https://example.com/categories/foo
 Request Method: POST
 Status Code: 200
 // TODO: editing
@@ -519,11 +519,11 @@ Status Code: 200
 
 ### Store a newly tag
 #### Endpoint
-`POST /posts`
+`POST /tags`
 
 #### Example Request
 ```json
-Request URL: https://example.com/authenticate
+Request URL: https://example.com/tags
 Request Method: POST
 Status Code: 200
 Authorization: Bearer tokenfoobar123
@@ -535,7 +535,7 @@ Authorization: Bearer tokenfoobar123
 
 #### Example Response
 ```json
-Request URL: https://example.com/authenticate
+Request URL: https://example.com/tags
 Request Method: POST
 Status Code: 200
 // TODO: editing
@@ -546,11 +546,11 @@ Status Code: 200
 
 ### Update the specified tag
 #### Endpoint
-`POST /posts`
+`POST /tags/foo`
 
 #### Example Request
 ```json
-Request URL: https://example.com/authenticate
+Request URL: https://example.com/tags/foo
 Request Method: POST
 Status Code: 200
 Authorization: Bearer tokenfoobar123
@@ -562,7 +562,7 @@ Authorization: Bearer tokenfoobar123
 
 #### Example Response
 ```json
-Request URL: https://example.com/authenticate
+Request URL: https://example.com/tags/foo
 Request Method: POST
 Status Code: 200
 // TODO: editing
@@ -573,11 +573,11 @@ Status Code: 200
 
 ### Remove the specified tag
 #### Endpoint
-`POST /posts`
+`POST /tags/foo`
 
 #### Example Request
 ```json
-Request URL: https://example.com/authenticate
+Request URL: https://example.com/tags/foo
 Request Method: POST
 Status Code: 200
 Authorization: Bearer tokenfoobar123
@@ -589,7 +589,7 @@ Authorization: Bearer tokenfoobar123
 
 #### Example Response
 ```json
-Request URL: https://example.com/authenticate
+Request URL: https://example.com/tags/foo
 Request Method: POST
 Status Code: 200
 // TODO: editing
@@ -600,11 +600,11 @@ Status Code: 200
 
 ### Store a newly config
 #### Endpoint
-`POST /posts`
+`POST /configs`
 
 #### Example Request
 ```json
-Request URL: https://example.com/authenticate
+Request URL: https://example.com/configs
 Request Method: POST
 Status Code: 200
 Authorization: Bearer tokenfoobar123
@@ -616,7 +616,7 @@ Authorization: Bearer tokenfoobar123
 
 #### Example Response
 ```json
-Request URL: https://example.com/authenticate
+Request URL: https://example.com/configs
 Request Method: POST
 Status Code: 200
 // TODO: editing
@@ -627,11 +627,11 @@ Status Code: 200
 
 ### Update the specified config
 #### Endpoint
-`POST /posts`
+`POST /configs/foo`
 
 #### Example Request
 ```json
-Request URL: https://example.com/authenticate
+Request URL: https://example.com/configs/foo
 Request Method: POST
 Status Code: 200
 Authorization: Bearer tokenfoobar123
@@ -643,7 +643,7 @@ Authorization: Bearer tokenfoobar123
 
 #### Example Response
 ```json
-Request URL: https://example.com/authenticate
+Request URL: https://example.com/configs/foo
 Request Method: POST
 Status Code: 200
 // TODO: editing
@@ -654,11 +654,11 @@ Status Code: 200
 
 ### Remove the specified config
 #### Endpoint
-`POST /posts`
+`POST /configs/foo`
 
 #### Example Request
 ```json
-Request URL: https://example.com/authenticate
+Request URL: https://example.com/configs/foo
 Request Method: POST
 Status Code: 200
 Authorization: Bearer tokenfoobar123
@@ -670,7 +670,7 @@ Authorization: Bearer tokenfoobar123
 
 #### Example Response
 ```json
-Request URL: https://example.com/authenticate
+Request URL: https://example.com/configs/foo
 Request Method: POST
 Status Code: 200
 // TODO: editing
