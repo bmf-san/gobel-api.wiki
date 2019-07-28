@@ -2,7 +2,7 @@
 // TODO:
 - post public or private ?
 - comment approved or approved pending
-- validation
+- response data
 
 # Overview
 ## Root Endpoint
@@ -11,9 +11,17 @@
 ## Response Error Format
 ```json
 {
-  "error" : {
-    "status" : 502,
-    "message" : "Bad gateway."
+  "status": 502,
+  "message": "Bad gateway.",
+  "errors": {
+    [
+      "name": [
+        "name is required."
+      ],
+      "email": [
+        "email is required."
+      ]
+    ]
   }
 }
 ```
@@ -42,9 +50,10 @@ Public API is open api that does not required authentication.
 | page | integer | optional | A page number of posts. |
 
 #### Example Response
-`GET /posts`
-
 ```json
+Request URL: https://example.com/posts
+Request Method: GET
+Status Code: 200
 Pagination-Count: 20
 Pagination-Page: 1
 Pagination-Limit: 20
@@ -62,9 +71,10 @@ Pagination-Limit: 20
 ]
 ```
 
-`GET /posts?page=5`
-
 ```json
+Request URL: https://example.com/posts?page=5
+Request Method: GET
+Status Code: 200
 Pagination-Count: 20
 Pagination-Page: 5
 Pagination-Limit: 20
@@ -92,9 +102,10 @@ Pagination-Limit: 20
 | title | string | required | A title of a post. |
 
 #### Example Response
-`GET /posts/foo`
-
 ```json
+Request URL: https://example.com/posts/foo
+Request Method: GET
+Status Code: 200
 // TODO: editing
 {
   "id": 1
@@ -111,18 +122,20 @@ Pagination-Limit: 20
 | page | integer | optional | A page number of categories. |
 
 #### Example Response
-`GET /categories`
-
 ```json
+Request URL: https://example.com/categories
+Request Method: GET
+Status Code: 200
 // TODO: editing
 {
   "id": 1
 }
 ```
 
-`GET /categories?page=5`
-
 ```json
+Request URL: https://example.com/categories?page=5
+Request Method: GET
+Status Code: 200
 Pagination-Count: 20
 Pagination-Page: 5
 Pagination-Limit: 20
@@ -150,9 +163,10 @@ Pagination-Limit: 20
 | name | string | required | A name of a category. |
 
 #### Example Response
-`GET /categories/foo`
-
 ```json 
+Request URL: https://example.com/categories/foo
+Request Method: GET
+Status Code: 200
 // TODO: editing
 {
   "id": 1
@@ -169,18 +183,20 @@ Pagination-Limit: 20
 | page | integer | optional | A page number of tags. |
 
 #### Example Response
-`GET /tags`
-
 ```json
+Request URL: https://example.com/tags
+Request Method: GET
+Status Code: 200
 // TODO: editing
 {
   "id": 1
 }
 ```
 
-`GET /tags?page=5`
-
 ```json
+Request URL: https://example.com/tags?page=5
+Request Method: GET
+Status Code: 200
 Pagination-Count: 20
 Pagination-Page: 5
 Pagination-Limit: 20
@@ -211,6 +227,9 @@ Pagination-Limit: 20
 `GET /tag/foo`
 
 ```json 
+Request URL: https://example.com/tag/foo
+Request Method: GET
+Status Code: 200
 // TODO: editing
 {
   "id": 1
@@ -222,9 +241,10 @@ Pagination-Limit: 20
 `GET /configs`
 
 #### Example Response
-`GET /tags`
-
 ```json
+Request URL: https://example.com/configs
+Request Method: GET
+Status Code: 200
 // TODO: editing
 {
   "id": 1
@@ -249,24 +269,412 @@ Private API is closed api that does required authentication.
 | POST   | /tags             | Store a newly tag.                   |
 | PATCH  | /tags/:name       | Update the specified tag.            |
 | DELETE | /tags/:name       | Remove the specified tag.            |
+| POST   | /configs          | Store a newly tag.                   |
 | PATCH  | /configs/:name    | Update the specified config by name. |
 
 ### Get a json web token by credentials
 #### Endpoint
-`GET /posts/:title`
-
-#### Path Parameters
-| Name  |  Type  | Required |           Description            |
-| :---- | :----- | :------- | :------------------------------- |
-| title | string | Required | Get the specified post by title. |
-
-#### Example Response
-`GET /posts/foo`
+`POST /authenticate`
 
 ```json
+Request URL: https://example.com/authenticate
+Request Method: POST
+Status Code: 200
 // TODO: editing
 {
-	username: "NewUsername",
-	email: "Email@Email.com"
+  "email": "example@example.com",
+  "password": "Password123",
+}
+```
+
+#### Example Request
+`POST /authenticate`
+
+#### Example Response
+```json
+Request URL: https://example.com/authenticate
+Request Method: POST
+Status Code: 200
+// TODO: editing
+{
+  "token": "tokenfoobar123"
+}
+```
+
+### Store a newly poszt
+#### Endpoint
+`POST /posts`
+
+#### Example Request
+```json
+Request URL: https://example.com/authenticate
+Request Method: POST
+Status Code: 200
+Authorization: Bearer tokenfoobar123
+// TODO: editing
+{
+  "id": "1",
+}
+```
+
+#### Example Response
+```json
+Request URL: https://example.com/authenticate
+Request Method: POST
+Status Code: 200
+// TODO: editing
+{
+  "id": "1",
+}
+```
+
+### Update the specified post
+#### Endpoint
+`POST /posts`
+
+#### Example Request
+```json
+Request URL: https://example.com/authenticate
+Request Method: POST
+Status Code: 200
+Authorization: Bearer tokenfoobar123
+// TODO: editing
+{
+  "id": "1",
+}
+```
+
+#### Example Response
+```json
+Request URL: https://example.com/authenticate
+Request Method: POST
+Status Code: 200
+// TODO: editing
+{
+  "id": "1",
+}
+```
+
+### Remove the specified post
+#### Endpoint
+`POST /posts`
+
+#### Example Request
+```json
+Request URL: https://example.com/authenticate
+Request Method: POST
+Status Code: 200
+Authorization: Bearer tokenfoobar123
+// TODO: editing
+{
+  "id": "1",
+}
+```
+
+#### Example Response
+```json
+Request URL: https://example.com/authenticate
+Request Method: POST
+Status Code: 200
+// TODO: editing
+{
+  "id": "1",
+}
+```
+
+## Update the specified comment
+#### Endpoint
+`POST /posts`
+
+#### Example Request
+```json
+Request URL: https://example.com/authenticate
+Request Method: POST
+Status Code: 200
+Authorization: Bearer tokenfoobar123
+// TODO: editing
+{
+  "id": "1",
+}
+```
+
+#### Example Response
+```json
+Request URL: https://example.com/authenticate
+Request Method: POST
+Status Code: 200
+// TODO: editing
+{
+  "id": "1",
+}
+```
+
+### Remove the specified comment
+#### Endpoint
+`POST /posts`
+
+#### Example Request
+```json
+Request URL: https://example.com/authenticate
+Request Method: POST
+Status Code: 200
+Authorization: Bearer tokenfoobar123
+// TODO: editing
+{
+  "id": "1",
+}
+```
+
+#### Example Response
+```json
+Request URL: https://example.com/authenticate
+Request Method: POST
+Status Code: 200
+// TODO: editing
+{
+  "id": "1",
+}
+```
+
+### Store a newly category
+#### Endpoint
+`POST /posts`
+
+#### Example Request
+```json
+Request URL: https://example.com/authenticate
+Request Method: POST
+Status Code: 200
+Authorization: Bearer tokenfoobar123
+// TODO: editing
+{
+  "id": "1",
+}
+```
+
+#### Example Response
+```json
+Request URL: https://example.com/authenticate
+Request Method: POST
+Status Code: 200
+// TODO: editing
+{
+  "id": "1",
+}
+```
+
+### Update the specified category
+#### Endpoint
+`POST /posts`
+
+#### Example Request
+```json
+Request URL: https://example.com/authenticate
+Request Method: POST
+Status Code: 200
+Authorization: Bearer tokenfoobar123
+// TODO: editing
+{
+  "id": "1",
+}
+```
+
+#### Example Response
+```json
+Request URL: https://example.com/authenticate
+Request Method: POST
+Status Code: 200
+// TODO: editing
+{
+  "id": "1",
+}
+```
+
+### Remove the specified category
+#### Endpoint
+`POST /posts`
+
+#### Example Request
+```json
+Request URL: https://example.com/authenticate
+Request Method: POST
+Status Code: 200
+Authorization: Bearer tokenfoobar123
+// TODO: editing
+{
+  "id": "1",
+}
+```
+
+#### Example Response
+```json
+Request URL: https://example.com/authenticate
+Request Method: POST
+Status Code: 200
+// TODO: editing
+{
+  "id": "1",
+}
+```
+
+### Store a newly tag
+#### Endpoint
+`POST /posts`
+
+#### Example Request
+```json
+Request URL: https://example.com/authenticate
+Request Method: POST
+Status Code: 200
+Authorization: Bearer tokenfoobar123
+// TODO: editing
+{
+  "id": "1",
+}
+```
+
+#### Example Response
+```json
+Request URL: https://example.com/authenticate
+Request Method: POST
+Status Code: 200
+// TODO: editing
+{
+  "id": "1",
+}
+```
+
+### Update the specified tag
+#### Endpoint
+`POST /posts`
+
+#### Example Request
+```json
+Request URL: https://example.com/authenticate
+Request Method: POST
+Status Code: 200
+Authorization: Bearer tokenfoobar123
+// TODO: editing
+{
+  "id": "1",
+}
+```
+
+#### Example Response
+```json
+Request URL: https://example.com/authenticate
+Request Method: POST
+Status Code: 200
+// TODO: editing
+{
+  "id": "1",
+}
+```
+
+### Remove the specified tag
+#### Endpoint
+`POST /posts`
+
+#### Example Request
+```json
+Request URL: https://example.com/authenticate
+Request Method: POST
+Status Code: 200
+Authorization: Bearer tokenfoobar123
+// TODO: editing
+{
+  "id": "1",
+}
+```
+
+#### Example Response
+```json
+Request URL: https://example.com/authenticate
+Request Method: POST
+Status Code: 200
+// TODO: editing
+{
+  "id": "1",
+}
+```
+
+### Store a newly config
+#### Endpoint
+`POST /posts`
+
+#### Example Request
+```json
+Request URL: https://example.com/authenticate
+Request Method: POST
+Status Code: 200
+Authorization: Bearer tokenfoobar123
+// TODO: editing
+{
+  "id": "1",
+}
+```
+
+#### Example Response
+```json
+Request URL: https://example.com/authenticate
+Request Method: POST
+Status Code: 200
+// TODO: editing
+{
+  "id": "1",
+}
+```
+
+### Update the specified config
+#### Endpoint
+`POST /posts`
+
+#### Example Request
+```json
+Request URL: https://example.com/authenticate
+Request Method: POST
+Status Code: 200
+Authorization: Bearer tokenfoobar123
+// TODO: editing
+{
+  "id": "1",
+}
+```
+
+#### Example Response
+```json
+Request URL: https://example.com/authenticate
+Request Method: POST
+Status Code: 200
+// TODO: editing
+{
+  "id": "1",
+}
+```
+
+### Remove the specified config
+#### Endpoint
+`POST /posts`
+
+#### Example Request
+```json
+Request URL: https://example.com/authenticate
+Request Method: POST
+Status Code: 200
+Authorization: Bearer tokenfoobar123
+// TODO: editing
+{
+  "id": "1",
+}
+```
+
+#### Example Response
+```json
+Request URL: https://example.com/authenticate
+Request Method: POST
+Status Code: 200
+// TODO: editing
+{
+  "id": "1",
 }
 ```
