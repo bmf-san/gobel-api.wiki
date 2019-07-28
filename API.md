@@ -1,7 +1,5 @@
 # MEMO
 // TODO:
-- post public or private ?
-- comment approved or approved pending
 - response and request data structures
 
 # Overview
@@ -60,13 +58,16 @@ Pagination-Limit: 20
 // TODO: editing
 [
   {
-    "id": 1
+    "id": 1,
+    "status": "draft"
   },
   {
-    "id": 2
+    "id": 2,
+    "status": "published"
   },
   {
-    "id": 3
+    "id": 3,
+    "status": "archived"
   }
 ]
 ```
