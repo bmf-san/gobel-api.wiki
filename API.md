@@ -7,20 +7,24 @@
 `API_DOMAIN/api`
 
 ## Response Error Format
+This is an example with validation error messages.
+
 ```json
 {
-  "status": 502,
-  "message": "Bad gateway.",
-  "errors": {
-    [
-      "name": [
-        "name is required."
-      ],
-      "email": [
-        "email is required."
-      ]
-    ]
-  }
+	"status": 502,
+	"message": "Bad gateway.",
+	"errors": {
+		"validation": {
+			"name": [
+				"name is required",
+				"name must be string"
+			],
+			"email": [
+				"name is required",
+				"name must be string"
+			]
+		}
+	}
 }
 ```
 
