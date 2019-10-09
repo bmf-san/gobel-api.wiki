@@ -46,7 +46,7 @@ Public API is open api that does not required authentication.
 #### Endpoint
 `GET /posts`
 
-### Query Parameters
+#### Query Parameters
 | Name |  Type   | Required |       Description       |
 | :--- | :------ | :------- | :---------------------- |
 | page | integer | optional | A page number of posts. |
