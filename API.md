@@ -7,7 +7,7 @@
 `API_DOMAIN/api`
 
 ## Response Error Format
-This is an example with validation error messages.
+This is an example for validation error messages.
 
 ```json
 {
