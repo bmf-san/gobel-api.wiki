@@ -1,6 +1,6 @@
 # Coding Rule
 
-# Controller method
+## Controller method
 
 | Controller Method | HTTP Method | Description                                |
 |-------------------|-------------|--------------------------------------------|
@@ -10,7 +10,7 @@
 | Update            | PUT/PATCH   | Update the specified resource in storage   |
 | Destroy           | DELETE      | Remove the specified resource from storage |
 
-# Repository method
+## Repository method
 
 | Repository Method | Description                                          |
 |-------------------|------------------------------------------------------|
